@@ -1,0 +1,36 @@
+import requests
+import json
+
+# Substitua pela sua chave de API
+api_key = "5xRd5snwyFm7kK2U2UbOM7JnVCBOc4HRNuvTCFlh"
+url = f"https://itch.io/api/1/{5xRd5snwyFm7kK2U2UbOM7JnVCBOc4HRNuvTCFlh}/my-games"
+
+# Fazendo a requisição
+response = requests.get(url)
+
+# Verificando se a requisição foi bem-sucedida
+if response.status_code == 200:
+    games = response.json()
+    # Criando o arquivo JSON para o Hydra
+    hydra_games = {
+        "games": []
+    }
+
+    for game in games['games']:
+        hydra_game = {
+            "name": game['title'],
+            "url": game['url'],
+            "cover_url": game['cover_url'],
+            "id": game['id'],
+            "platforms": ["windows", "osx", "linux"]  # Defina as plataformas que o jogo suporta
+        }
+        hydra_games["games"].append(hydra_game)
+
+    # Salvando o arquivo JSON
+    with open("hydra_games.json", "w") as f:
+        json.dump(hydra_games, f, indent=4)
+
+    print("Arquivo JSON do Hydra gerado com sucesso!")
+
+else:
+    print("Erro ao acessar a API do Itch.io")
